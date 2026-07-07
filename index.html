@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Kata Mutiara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="navbar">
+        <div class="brand"><span class="icon">🌿</span> Kata Mutiara</div>
+        <nav>
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="input.html">Input Kata Mutiara</a>
+        </nav>
+    </div>
+
+    <div class="stage">
+        <div class="quote-box" id="quoteBox">
+            <p class="quote-text" id="quoteText">Memuat...</p>
+            <span class="quote-author" id="quoteAuthor"></span>
+        </div>
+    </div>
+
+    <div class="stage-dots" id="stageDots"></div>
+
+    <h2 class="section-title">Semua Koleksi</h2>
+    <div class="grid" id="gridWrap">
+        <!-- diisi otomatis lewat JavaScript -->
+    </div>
+
+    <footer>
+        <span class="icon">✦</span> Dashboard Kata Mutiara — HTML, CSS &amp; JavaScript (statis, siap Netlify)
+    </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const quotes = getQuotes();
+let current = 0;
+
+const quoteText   = document.getElementById('quoteText');
+const quoteAuthor = document.getElementById('quoteAuthor');
+const quoteBox    = document.getElementById('quoteBox');
+const dotsWrap    = document.getElementById('stageDots');
+const gridWrap    = document.getElementById('gridWrap');
+
+function renderStage() {
+    if (quotes.length === 0) {
+        quoteText.textContent = 'Belum ada kata mutiara. Silakan tambahkan lewat halaman Input.';
+        quoteAuthor.textContent = '';
+        return;
+    }
+    quoteText.textContent = quotes[current].quote;
+    quoteAuthor.textContent = '— ' + (quotes[current].author || 'Anonim');
+}
+
+function renderDots() {
+    dotsWrap.innerHTML = '';
+    if (quotes.length <= 1) return;
+    quotes.forEach((_, i) => {
+        const dot = document.createElement('span');
+        if (i === current) dot.classList.add('active');
+        dotsWrap.appendChild(dot);
+    });
+}
+
+function renderGrid() {
+    gridWrap.innerHTML = '';
+    if (quotes.length === 0) {
+        gridWrap.innerHTML = '<p style="opacity:.75;">Koleksi masih kosong.</p>';
+        return;
+    }
+    quotes.forEach(q => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <span class="badge">#${q.id}</span>
+            <p class="q">"${escapeHTML(q.quote)}"</p>
+            <p class="a">— ${escapeHTML(q.author || 'Anonim')}</p>
+        `;
+        gridWrap.appendChild(card);
+    });
+}
+
+function showQuote(index) {
+    if (quotes.length === 0) return;
+    quoteBox.style.opacity = 0;
+    quoteBox.style.transform = 'translateY(10px)';
+
+    setTimeout(() => {
+        current = index;
+        renderStage();
+        renderDots();
+        quoteBox.style.opacity = 1;
+        quoteBox.style.transform = 'translateY(0)';
+    }, 350);
+}
+
+// Render awal
+renderStage();
+renderDots();
+renderGrid();
+
+if (quotes.length > 1) {
+    quoteBox.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+    setInterval(() => {
+        const next = (current + 1) % quotes.length;
+        showQuote(next);
+    }, 5000); // ganti kata mutiara setiap 5 detik
+}
+</script>
+</body>
+</html>

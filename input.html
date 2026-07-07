@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Input Kata Mutiara</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="navbar">
+        <div class="brand"><span class="icon">🌿</span> Kata Mutiara</div>
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="input.html" class="active">Input Kata Mutiara</a>
+        </nav>
+    </div>
+
+    <h2 class="section-title">Tambah Kata Mutiara</h2>
+
+    <div id="alertWrap"></div>
+
+    <div class="form-card">
+        <form id="quoteForm">
+            <div class="form-group">
+                <label for="quote">Kata Mutiara</label>
+                <textarea id="quote" name="quote" rows="4" placeholder="Tuliskan kata mutiara di sini..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Nama Penulis / Sumber (opsional)</label>
+                <input type="text" id="author" name="author" placeholder="Contoh: Ir. Soekarno">
+            </div>
+
+            <button type="submit" class="btn">✦ Simpan Kata Mutiara</button>
+        </form>
+    </div>
+
+    <h2 class="section-title">Daftar Kata Mutiara</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:50px;">No</th>
+                    <th>Kata Mutiara</th>
+                    <th style="width:160px;">Penulis</th>
+                    <th style="width:120px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- diisi otomatis lewat JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        <span class="icon">✦</span> Dashboard Kata Mutiara — HTML, CSS &amp; JavaScript (statis, siap Netlify)
+    </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const form      = document.getElementById('quoteForm');
+const tableBody = document.getElementById('tableBody');
+const alertWrap = document.getElementById('alertWrap');
+
+function showAlert(message, type) {
+    alertWrap.innerHTML = `<div class="alert alert-${type}">${escapeHTML(message)}</div>`;
+    setTimeout(() => { alertWrap.innerHTML = ''; }, 3000);
+}
+
+function renderTable() {
+    const quotes = getQuotes();
+    tableBody.innerHTML = '';
+
+    if (quotes.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="4" style="opacity:.75;">Belum ada data.</td></tr>';
+        return;
+    }
+
+    quotes.forEach((q, i) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${escapeHTML(q.quote)}</td>
+            <td>${escapeHTML(q.author || 'Anonim')}</td>
+            <td><a href="#" class="btn-delete" data-id="${q.id}">Hapus</a></td>
+        `;
+        tableBody.appendChild(tr);
+    });
+
+    // pasang event listener tombol hapus
+    tableBody.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Yakin ingin menghapus kata mutiara ini?')) {
+                deleteQuote(parseInt(btn.dataset.id, 10));
+                renderTable();
+                showAlert('Kata mutiara berhasil dihapus.', 'success');
+            }
+        });
+    });
+}
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const quoteVal  = document.getElementById('quote').value.trim();
+    const authorVal = document.getElementById('author').value.trim();
+
+    if (quoteVal === '') {
+        showAlert('Kata mutiara tidak boleh kosong.', 'error');
+        return;
+    }
+
+    addQuote(quoteVal, authorVal);
+    form.reset();
+    renderTable();
+    showAlert('Kata mutiara berhasil ditambahkan!', 'success');
+});
+
+// Render awal
+renderTable();
+</script>
+</body>
+</html>

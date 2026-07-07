@@ -1,0 +1,394 @@
+/* ==========================================================
+   Kata Mutiara — Tema Elegan Hijau & Emas
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --green-dark: #0b3d2e;
+    --green: #10603f;
+    --green-light: #1f8a5f;
+    --gold: #d4af37;
+    --gold-light: #f1d98a;
+    --cream: #faf6ea;
+    --text-dark: #1b2b23;
+    --text-light: #fdfaf1;
+    --shadow: rgba(11, 61, 46, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(160deg, var(--green-dark) 0%, var(--green) 55%, var(--green-light) 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ornamen bintik emas di background */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,55,0.25) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+body::before { width: 500px; height: 500px; top: -150px; left: -150px; }
+body::after  { width: 600px; height: 600px; bottom: -200px; right: -200px; }
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: rgba(11, 61, 46, 0.55);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.navbar .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .brand span.icon {
+    font-size: 1.6rem;
+}
+
+.navbar nav a {
+    color: var(--text-light);
+    text-decoration: none;
+    margin-left: 18px;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid transparent;
+    font-weight: 500;
+    font-size: 0.92rem;
+    transition: all 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    border-color: var(--gold);
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-light);
+}
+
+/* ===== Hero / Panggung Kata Mutiara ===== */
+.stage {
+    position: relative;
+    background: rgba(250, 246, 234, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 24px;
+    padding: 60px 40px;
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 50px var(--shadow);
+    overflow: hidden;
+}
+
+.stage::before {
+    content: '“';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 10rem;
+    color: rgba(212, 175, 55, 0.15);
+    line-height: 1;
+}
+
+.quote-box {
+    max-width: 720px;
+    animation: fadeSlide 0.9s ease;
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.3rem, 3vw, 2.1rem);
+    line-height: 1.5;
+    color: var(--text-light);
+    margin: 0 0 22px;
+}
+
+.quote-author {
+    display: inline-block;
+    color: var(--gold-light);
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 1rem;
+    position: relative;
+    padding-top: 12px;
+}
+
+.quote-author::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 12px;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.stage-dots {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.stage-dots span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.35);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+.stage-dots span.active {
+    background: var(--gold);
+    transform: scale(1.25);
+}
+
+/* ===== Section Title ===== */
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    margin: 50px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* ===== Grid Kartu Kata Mutiara ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: rgba(250, 246, 234, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 16px;
+    padding: 24px 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 14px 30px var(--shadow);
+}
+
+.card p.q {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    margin: 0 0 14px;
+}
+
+.card p.a {
+    color: var(--gold-light);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.card .badge {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--green-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+/* ===== Form (input.php) ===== */
+.form-card {
+    background: rgba(250, 246, 234, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 20px;
+    padding: 34px;
+    box-shadow: 0 16px 40px var(--shadow);
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold-light);
+    font-weight: 500;
+    font-size: 0.92rem;
+}
+
+.form-group textarea,
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.98rem;
+    resize: vertical;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.form-group textarea:focus,
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.form-group textarea::placeholder,
+.form-group input::placeholder {
+    color: rgba(253, 250, 241, 0.45);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(120deg, var(--gold), var(--gold-light));
+    color: var(--green-dark);
+    border: none;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(212, 175, 55, 0.4);
+}
+
+.alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+    border: 1px solid;
+}
+.alert-success {
+    background: rgba(31, 138, 95, 0.2);
+    border-color: var(--green-light);
+    color: #d5f5e3;
+}
+.alert-error {
+    background: rgba(180, 60, 60, 0.2);
+    border-color: #b44646;
+    color: #ffd7d7;
+}
+
+/* ===== Tabel Daftar (input.php) ===== */
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+}
+
+thead th {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold-light);
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+tbody td {
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.92rem;
+    vertical-align: top;
+}
+
+tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+
+.btn-delete {
+    background: transparent;
+    border: 1px solid rgba(255, 120, 120, 0.5);
+    color: #ffb3b3;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn-delete:hover {
+    background: rgba(255, 100, 100, 0.15);
+    border-color: #ff7878;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    color: rgba(253, 250, 241, 0.55);
+    font-size: 0.85rem;
+}
+footer .icon { color: var(--gold); }
+
+/* ===== Responsif ===== */
+@media (max-width: 600px) {
+    .navbar { flex-direction: column; align-items: flex-start; }
+    .navbar nav a { margin-left: 0; margin-right: 10px; }
+    .stage { padding: 40px 20px; }
+    .stage::before { font-size: 6rem; }
+    .form-card { padding: 24px 18px; }
+}
